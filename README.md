@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing Page
 
-## Getting Started
+Landing page construída com Next.js (App Router), TypeScript e Tailwind CSS v4.
 
-First, run the development server:
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # só na primeira vez
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Antes de publicar, copie `.env.example` para `.env.local` e ajuste a URL do site:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Comando         | O que faz                                      |
+| --------------- | ---------------------------------------------- |
+| `npm run dev`   | Servidor de desenvolvimento com hot reload     |
+| `npm run build` | Build de produção (roda antes de todo deploy)  |
+| `npm start`     | Sobe o build de produção localmente            |
+| `npm run lint`  | ESLint                                         |
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    layout.tsx          # <html>, fontes, metadata global (SEO/OG)
+    page.tsx            # monta a página juntando as seções
+    globals.css         # tokens de cor e tema (Tailwind v4)
+    robots.ts           # /robots.txt
+    sitemap.ts          # /sitemap.xml
+  components/sections/   # uma seção da página por arquivo
+  config/site.ts         # nome, tagline, descrição, CTA, menu, redes
+public/                  # imagens, favicon, og-image
+docs/                    # briefing e checklist de lançamento
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Por onde começar a editar
 
-## Deploy on Vercel
+1. `src/config/site.ts` — nome do produto, tagline, descrição e texto do CTA. Isso alimenta o cabeçalho, os botões e o SEO.
+2. `docs/briefing.md` — preencha antes de escrever o texto da página.
+3. `src/components/sections/` — substitua os textos de exemplo de cada seção.
+4. Para reordenar ou remover seções, edite `src/app/page.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A ordem atual das seções é: Header → Hero → Benefícios → Como funciona → FAQ → CTA final → Footer.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+O caminho mais curto é a [Vercel](https://vercel.com): conecte o repositório, defina `NEXT_PUBLIC_SITE_URL` nas variáveis de ambiente e cada push na branch principal publica automaticamente.
+
+Antes de ir ao ar, passe pelo `docs/checklist-lancamento.md`.
