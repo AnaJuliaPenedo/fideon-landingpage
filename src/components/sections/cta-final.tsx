@@ -1,22 +1,22 @@
-import { site } from "@/config/site";
+import { WaitlistForm } from "@/components/waitlist/waitlist-form";
 
 export function CtaFinal() {
   return (
-    <section id="contato" className="mx-auto max-w-5xl px-6 py-24 text-center">
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-        Pronto para começar?
-      </h2>
-      <p className="mx-auto mt-4 max-w-md opacity-70">
-        Repita a promessa e remova o atrito: sem cartão, cancela quando quiser,
-        resposta em 24h.
-      </p>
+    <section className="relative overflow-hidden bg-ink text-white">
+      <span aria-hidden="true" className="absolute -top-56 left-[72%] size-[620px] rounded-full bg-white/[0.06]" />
+      <span aria-hidden="true" className="absolute top-80 -left-40 size-[420px] rounded-full bg-white/[0.06]" />
 
-      <a
-        href={site.cta.href}
-        className="mt-8 inline-block rounded-full bg-foreground px-6 py-3 font-medium text-background"
-      >
-        {site.cta.label}
-      </a>
+      <div className="relative mx-auto w-full max-w-6xl px-6 pt-24 pb-20 lg:pt-32">
+        <h2 className="max-w-[52rem] font-display text-[clamp(2.5rem,5.2vw,4rem)] leading-[1.08] font-bold tracking-[-0.03em]">
+          Garanta sua vaga antes do lançamento
+        </h2>
+        <p className="mt-5 max-w-[36rem] text-[17px] leading-[1.6] text-gray-200">
+          Deixe seu e-mail ou WhatsApp. A gente avisa quando a Fideon abrir.
+        </p>
+        <div className="mt-10 max-w-[47.5rem]">
+          <WaitlistForm variant="compact" tone="dark" />
+        </div>
+      </div>
     </section>
   );
 }
