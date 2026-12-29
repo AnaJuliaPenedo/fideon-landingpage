@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Janelas baixas: o hero encolhe título e espaços para continuar cabendo na tela */
+@custom-variant short (@media (max-height: 800px));
+@custom-variant shorter (@media (max-height: 700px));
+
 /*
  * Tokens da IDV Fideon (Figma › "IDV · Design System").
  * Primitivas com os mesmos nomes e valores das coleções "Colors", "Radius" e
@@ -52,18 +56,159 @@
   --shadow-elevation-2: 0 12px 32px -8px rgb(26 25 23 / 0.16), 0 2px 6px rgb(26 25 23 / 0.06);
   --shadow-elevation-brand: 0 18px 40px -12px rgb(15 153 96 / 0.55);
 
-  /* Movimento */
-  --animate-stamp: stamp 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
-  --animate-rise: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* Movimento: entradas curtas, desaceleração suave, nada em loop além da faixa */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-stamp: stamp 380ms ease-out both;
+  --animate-rise: rise 600ms var(--ease-out-soft) both;
+  --animate-rise-far: rise-far 800ms var(--ease-out-soft) both;
+  --animate-slide-in: slide-in 700ms var(--ease-out-soft) both;
+  --animate-draw: draw 500ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-fill: fill 800ms var(--ease-out-soft) both;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-shine: shine 1200ms 500ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-burst: burst 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 
+  /* Câmera do caixa (tela "Registrar visita"): ciclo de 7 s, como um vídeo em loop */
+  --animate-cam-hand: cam-hand 7s ease-in-out infinite;
+  --animate-cam-focus: cam-focus 7s ease-in-out infinite;
+  --animate-cam-lock: cam-lock 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-cam-corner: cam-corner 7s linear infinite;
+  --animate-cam-line: cam-line 7s ease-in-out infinite;
+  --animate-cam-result: cam-result 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  /* O carimbo desce, aperta um pouco e assenta */
   @keyframes stamp {
-    0% { transform: scale(1.6); opacity: 0; }
+    0% { transform: scale(1.5); opacity: 0; }
+    55% { transform: scale(0.94); opacity: 1; }
     100% { transform: scale(1); opacity: 1; }
   }
   @keyframes rise {
-    0% { transform: translateY(24px); opacity: 0; }
+    0% { transform: translateY(16px); opacity: 0; }
     100% { transform: translateY(0); opacity: 1; }
   }
+  @keyframes rise-far {
+    0% { transform: translateY(48px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes slide-in {
+    0% { transform: translateX(32px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes draw {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+  @keyframes fill {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shine {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(400%); }
+  }
+  @keyframes burst {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1); opacity: 0; }
+  }
+
+  /* Mão segurando o celular: deriva de poucos pixels, nunca parada */
+  @keyframes cam-hand {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1.06); }
+    25% { transform: translate(-1.2%, 0.8%) rotate(-0.5deg) scale(1.06); }
+    50% { transform: translate(0.9%, -0.4%) rotate(0.35deg) scale(1.06); }
+    75% { transform: translate(-0.4%, 1%) rotate(-0.25deg) scale(1.06); }
+  }
+  /* Foco automático no início de cada ciclo */
+  @keyframes cam-focus {
+    0% { filter: blur(6px) brightness(0.9); }
+    12%, 90% { filter: blur(0) brightness(1); }
+    100% { filter: blur(6px) brightness(0.9); }
+  }
+  /* Mira aparece grande, fecha sobre o QR Code e trava */
+  @keyframes cam-lock {
+    0%, 8% { transform: scale(1.4); opacity: 0; }
+    14% { transform: scale(1.4); opacity: 1; }
+    30% { transform: scale(1); }
+    33% { transform: scale(0.95); }
+    36%, 86% { transform: scale(1); opacity: 1; }
+    92%, 100% { transform: scale(1.2); opacity: 0; }
+  }
+  @keyframes cam-corner {
+    0%, 32% { border-color: #ffffff; }
+    34%, 88% { border-color: var(--color-brand-400); }
+    100% { border-color: #ffffff; }
+  }
+  @keyframes cam-line {
+    0%, 12% { top: 10%; opacity: 0; }
+    14% { opacity: 1; }
+    22% { top: 90%; }
+    31% { top: 10%; opacity: 1; }
+    33%, 100% { opacity: 0; }
+  }
+  /* Visita registrada: sobe depois da trava e desce antes do ciclo recomeçar */
+  @keyframes cam-result {
+    0%, 34% { transform: translateY(160%); opacity: 0; }
+    40%, 84% { transform: translateY(0); opacity: 1; }
+    90%, 100% { transform: translateY(160%); opacity: 0; }
+  }
+}
+
+/*
+ * Animações disparadas ao entrar na tela: tudo dentro de um <Reveal>
+ * fica pausado no primeiro quadro até o bloco aparecer (data-inview="true").
+ */
+[data-inview="false"] * {
+  animation-play-state: paused;
+}
+
+/*
+ * Escala tipográfica (múltiplos de 8 em tamanho e entrelinha).
+ * Títulos de seção: 32/40 no celular, 40/48 a partir de 640px.
+ */
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  @media (width >= 40rem) {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+/*
+ * Palco do hero (560×720): encolhe para caber na largura E na altura do pai.
+ * tan(atan2(a, b)) = a/b sem unidade: é o jeito de dividir comprimentos no CSS.
+ */
+.hero-stage-box {
+  container-type: size;
+}
+.hero-stage {
+  --s: min(1, tan(atan2(100cqh, 720px)), tan(atan2(100cqw, 560px)));
+  transform: translate(-50%, -50%) scale(var(--s));
+}
+
+/* Perguntas frequentes abrindo com altura animada (onde o navegador suporta) */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 240ms ease,
+    content-visibility 320ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 @theme inline {
@@ -84,6 +229,7 @@ html {
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

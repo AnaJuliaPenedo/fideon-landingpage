@@ -48,7 +48,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${sora.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/* Sem JavaScript o <Reveal> nunca dispara: solta as animações pausadas */}
+        <noscript>
+          <style>{`[data-inview] * { animation-play-state: running !important; }`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

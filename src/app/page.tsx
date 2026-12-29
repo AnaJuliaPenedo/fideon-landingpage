@@ -6,10 +6,12 @@ import { Vantagens } from "@/components/sections/vantagens";
 import { Faq } from "@/components/sections/faq";
 import { CtaFinal } from "@/components/sections/cta-final";
 import { Footer } from "@/components/sections/footer";
+import { StickyNav } from "@/components/sections/sticky-nav";
 
 export default function Home() {
   return (
     <>
+      <StickyNav />
       <main>
         <Hero />
         <ComoFunciona />

@@ -10,14 +10,13 @@
  * produção a action recusa, para nenhum contato se perder em silêncio.
  */
 
-export type WaitlistField = "nome" | "contato" | "negocio";
+export type WaitlistField = "contato" | "negocio";
 
 export type WaitlistState = {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Partial<Record<WaitlistField, string>>;
   values?: Partial<Record<WaitlistField, string>>;
-  firstName?: string;
   contactKind?: "email" | "whatsapp";
 };
 
@@ -37,22 +36,18 @@ export async function joinWaitlist(
   _prev: WaitlistState,
   formData: FormData,
 ): Promise<WaitlistState> {
-  const variant = text(formData, "variant") === "compact" ? "compact" : "full";
+  const variant = text(formData, "variant") === "compact" ? "compact" : "hero";
   const values = {
-    nome: text(formData, "nome", 80),
     contato: text(formData, "contato"),
     negocio: text(formData, "negocio"),
   };
 
   // Campo invisível: pessoas não preenchem, robôs sim.
   if (text(formData, "site")) {
-    return { status: "success", firstName: values.nome.split(" ")[0] };
+    return { status: "success" };
   }
 
   const fieldErrors: WaitlistState["fieldErrors"] = {};
-  if (variant === "full" && values.nome.length < 2) {
-    fieldErrors.nome = "Digite seu nome.";
-  }
   const contactKind = classifyContact(values.contato);
   if (!values.contato) {
     fieldErrors.contato = "Digite seu e-mail ou WhatsApp.";
@@ -63,11 +58,12 @@ export async function joinWaitlist(
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "error", fieldErrors, values };
   }
+  // values volta na confirmação para personalizar a mensagem (tipo de negócio)
 
   const entry = {
     ...values,
     tipoContato: contactKind,
-    origem: variant === "full" ? "hero" : "cta-final",
+    origem: variant === "hero" ? "hero" : "cta-final",
     criadoEm: new Date().toISOString(),
   };
 
@@ -96,7 +92,7 @@ export async function joinWaitlist(
 
   return {
     status: "success",
-    firstName: values.nome.split(" ")[0] || undefined,
+    values: { negocio: values.negocio },
     contactKind: contactKind ?? undefined,
   };
 }

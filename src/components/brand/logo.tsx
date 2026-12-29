@@ -1,40 +1,47 @@
 /**
- * Logo Fideon: laço infinito com seta de retorno + logotipo "fideon".
- *
- * PROVISÓRIO: o símbolo abaixo é uma aproximação desenhada em código.
- * Substitua pelo SVG oficial exportado do Figma (IDV › 02 · Logo) assim que
- * possível — basta trocar o conteúdo de <FideonSymbol>.
+ * Logo oficial Fideon (arquivo "Fideon_Artboard 1 copy.svg").
+ * Símbolo: laço infinito com seta de retorno, em dois verdes e um âmbar.
+ * Versão horizontal = símbolo + logotipo "fideon".
  */
-export function FideonSymbol({ className = "size-6" }: { className?: string }) {
+
+const palettes = {
+  // Cores originais do arquivo
+  brand: { deep: "#136352", main: "#138863", accent: "#f1b85d", word: "#136352" },
+  // Sobre o verde da marca: o laço fica branco, com o relevo preservado pela transparência
+  white: { deep: "#ffffff", main: "rgb(255 255 255 / 0.62)", accent: "#f1b85d", word: "#ffffff" },
+} as const;
+
+export type LogoTone = keyof typeof palettes;
+
+export function FideonSymbol({ className = "h-6", tone = "brand" }: { className?: string; tone?: LogoTone }) {
+  const c = palettes[tone];
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M12 12C10 9.5 8.8 8 7 8a4 4 0 1 0 0 8c1.8 0 3-1.5 5-4 2-2.5 3.2-4 5-4a4 4 0 0 1 0 8c-1.2 0-2.1-.6-3-1.5" />
-      <path d="M13.4 11.9l.4 2.8 2.8-.5" />
+    <svg viewBox="0 0 450.2 221.54" className={className} aria-hidden="true" focusable="false">
+    <path fill={c.deep} d="m401.65,48.27c-13.55-10.1-30.39-16.05-48.59-16.05-27.07,0-51.03,13.23-65.81,33.58-.01.01-.01.02-.02.03-1.19,1.07-2.35,2.22-3.49,3.42-27.5,29.14-53.75,59.48-80.97,88.91-14.78,15.93-27.83,33.54-47.61,44.54-57.43,31.9-132.02.18-145.97-69.09C-2.92,73.53,35.47,19.72,95.95,10.91c4.06-.59,8.05-.91,11.99-.96.69-.02,1.38-.03,2.07-.03.58,0,1.13,0,1.71.03,1.97.03,3.9.15,5.84.34,1,.06,1.99.18,2.98.32,18.72,2.3,35.87,10.56,50.93,23.72,12.16,10.59,22.42,23.38,34.08,35.73-5.38,5.99-10.45,11.65-15.43,17.23-4.11,4.58-8.16,9.1-12.27,13.69-9.28-9.92-18.7-19.44-27.49-29.49-20.33-23.25-51.33-26.74-76.6-9.89-22.87,15.26-32.19,50.23-20.33,76.66,3.37,7.53,7.85,13.92,13.09,19.14,19,18.92,48.09,22.3,71.34,7.83,4.99-3.11,9.69-7.05,13.98-11.82,11.39-12.69,22.78-25.34,34.22-37.97,21.64-23.97,43.37-47.84,65.26-71.6,29.36-31.89,68.51-41.79,106.97-27.44,17.1,6.39,31.48,16.85,43.36,31.87Z" />
+    <path fill={c.deep} d="m401.61,48.3c-8.1,11.32-16.19,22.62-24.75,34.6-2.24-3-4.14-5.61-6.12-8.19-21.36-28.12-58.15-32.06-83.52-8.89,14.77-20.37,38.75-33.61,65.83-33.61,18.19,0,35.01,5.98,48.55,16.09Z" />
+    <path fill={c.deep} d="m395.63,82.44c-3.36,4.66-6.71,9.28-10.08,13.92,3.36-4.64,6.71-9.26,10.08-13.92Z" />
+    <path fill={c.deep} d="m416.17,153.19c-3.41,8.36-8.04,16.12-13.77,23.33-38.62,48.61-105.6,52.02-149.5,7.66-8.66-8.75-16.68-18.13-25.98-28.3,9.19-10.28,18.05-20.17,27.47-30.71,8.83,9.58,17.16,18.57,25.44,27.61,1.56,1.7,3.15,3.32,4.77,4.85-.32-.3-.65-.61-.97-.92,13.41,21.97,37.61,36.64,65.26,36.64,29.07,0,54.36-16.24,67.28-40.16Z" />
+    <path fill={c.deep} d="m421.84,132.93c-.26,1.65-.57,3.27-.92,4.87.35-1.6.65-3.22.92-4.87Z" />
+    <path fill={c.main} d="m205.55,70.05c-5.37,6-10.44,11.66-15.43,17.23-4.11,4.58-8.15,9.1-12.26,13.7-9.28-9.92-18.7-19.44-27.49-29.5-20.33-23.25-51.33-26.73-76.6-9.89-22.88,15.26-32.19,50.23-20.33,76.67,3.37,7.53,7.85,13.91,13.09,19.14-22.05-14.29-36.66-39.12-36.66-67.35,0-43.56,34.77-79.01,78.08-80.1.69-.02,1.38-.03,2.07-.03.57,0,1.13,0,1.7.03,1.97.03,3.91.15,5.85.34.99.07,1.99.19,2.98.32,18.72,2.31,35.86,10.56,50.92,23.72,12.16,10.6,22.42,23.38,34.08,35.73Z" />
+    <path fill={c.accent} d="m401.65,48.27c-8.1,11.32-16.22,22.66-24.78,34.63-2.24-3-4.14-5.61-6.12-8.19-21.36-28.12-58.15-32.06-83.52-8.89,14.77-20.37,38.75-33.61,65.83-33.61,18.19,0,35.04,5.95,48.58,16.05Z" />
+    <path fill={c.accent} d="m287.25,65.8c1.04-.95,2.09-1.84,3.16-2.69-1.08.86-2.14,1.77-3.18,2.72.01-.01.01-.02.02-.03Z" />
+    <path fill={c.main} d="m443.31,127.95h-20.79c-.99,8.96-3.13,17.37-6.35,25.24-12.92,23.92-38.21,40.16-67.28,40.16s-51.85-14.67-65.26-36.64c15.19,14.76,33.25,21.65,54.97,15.92,22.34-5.9,36.08-21.16,43.16-44.19h-19.44c14.3-19.74,27.27-37.65,40.97-56.55,6.77,9.48,13.43,18.8,20.16,28.23,6.49,9.1,13.04,18.28,19.86,27.83Z" />
+    <path fill={c.main} d="m362.31,128.44c.89-1.23,1.78-2.45,2.67-3.67-.89,1.21-1.77,2.44-2.66,3.67h-.01Z" />
+    <path fill={c.main} d="m403.28,71.89c1.66,2.33,3.32,4.65,4.96,6.96-1.65-2.31-3.3-4.63-4.97-6.95.01,0,.01-.01.01-.01Z" />
+    <path fill={c.main} d="m423.45,100.13c2.11,2.96,4.23,5.94,6.37,8.93-7.25-10.14-14.33-20.06-21.48-30.08,5.04,7.06,10.06,14.07,15.11,21.15Z" />
+    <path fill={c.main} d="m443.31,127.95h-.01c-.85-1.19-1.7-2.38-2.54-3.56.85,1.18,1.7,2.37,2.55,3.56Z" />
     </svg>
   );
 }
 
-export function Logo({
-  className = "",
-  tone = "brand",
-}: {
-  className?: string;
-  tone?: "brand" | "white";
-}) {
-  const color = tone === "white" ? "text-white" : "text-brand-500";
+/** Logo horizontal. O tamanho segue o font-size do pai (o símbolo tem 1,25em de altura). */
+export function Logo({ className = "", tone = "brand" }: { className?: string; tone?: LogoTone }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${color} ${className}`}>
-      <FideonSymbol className="size-[1.55em]" />
-      <span className="font-display font-bold tracking-[-0.02em]">fideon</span>
+    <span className={`inline-flex items-center gap-[0.4em] ${className}`}>
+      <FideonSymbol tone={tone} className="h-[1.25em] w-auto" />
+      <span className="font-display leading-none font-bold tracking-[-0.03em]" style={{ color: palettes[tone].word }}>
+        fideon
+      </span>
     </span>
   );
 }

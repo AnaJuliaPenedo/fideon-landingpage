@@ -18,7 +18,7 @@ export function Stamp({
   surface?: "brand" | "light";
   className?: string;
   animate?: boolean;
-  delay?: number;
+  delay?: number | string;
 }) {
   const styles: Record<StampState, string> =
     surface === "brand"
@@ -36,7 +36,7 @@ export function Stamp({
   return (
     <span
       className={`inline-flex shrink-0 items-center justify-center rounded-full ${styles[state]} ${className} ${animate ? "animate-stamp" : ""}`}
-      style={animate ? { animationDelay: `${delay}ms` } : undefined}
+      style={animate ? { animationDelay: typeof delay === "number" ? `${delay}ms` : delay } : undefined}
       aria-hidden="true"
     >
       {state === "filled" && <Icon name="check" className="size-[52%]" strokeWidth={3} />}
