@@ -1,6 +1,6 @@
-# Landing Page
+# Fideon · Landing page
 
-Landing page construída com Next.js (App Router), TypeScript e Tailwind CSS v4.
+Landing page da lista de lançamento da Fideon, construída com Next.js (App Router), TypeScript e Tailwind CSS v4.
 
 ## Como rodar
 
@@ -9,7 +9,7 @@ npm install          # só na primeira vez
 npm run dev          # http://localhost:3000
 ```
 
-Antes de publicar, copie `.env.example` para `.env.local` e ajuste a URL do site:
+Para testar o envio de inscrições localmente, copie `.env.example` para `.env.local` e preencha `WAITLIST_WEBHOOK_URL`. Sem ela, em desenvolvimento as inscrições só aparecem no terminal.
 
 ```bash
 cp .env.example .env.local
@@ -34,10 +34,19 @@ src/
     globals.css         # tokens de cor e tema (Tailwind v4)
     robots.ts           # /robots.txt
     sitemap.ts          # /sitemap.xml
-  components/sections/   # uma seção da página por arquivo
-  config/site.ts         # nome, tagline, descrição, CTA, menu, redes
-public/                  # imagens, favicon, og-image
-docs/                    # briefing e checklist de lançamento
+    icon.svg            # favicon (símbolo da Fideon)
+    opengraph-image.tsx # prévia do link ao compartilhar (gerada no build)
+    _og-fonts/          # fontes da IDV usadas só na prévia
+    actions/waitlist.ts # recebe as inscrições e envia ao webhook
+  components/
+    sections/           # uma seção da página por arquivo
+    app/                # celular e telas do app (ilustrações)
+    hero/               # prévia interativa do hero
+    motion/             # animações de entrada, inclinação e contador
+    brand/logo.tsx      # logo oficial
+  config/site.ts        # nome, tagline, descrição, CTA, menu, contato
+public/media/           # imagens
+docs/                   # briefing e checklist de lançamento
 ```
 
 ## Por onde começar a editar
@@ -47,10 +56,17 @@ docs/                    # briefing e checklist de lançamento
 3. `src/components/sections/` — substitua os textos de exemplo de cada seção.
 4. Para reordenar ou remover seções, edite `src/app/page.tsx`.
 
-A ordem atual das seções é: Header → Hero → Benefícios → Como funciona → FAQ → CTA final → Footer.
+A ordem atual das seções é: Hero → Como funciona → Painel → Para quem é → Vantagens da lista → Perguntas → CTA final → Rodapé.
 
 ## Deploy
 
-O caminho mais curto é a [Vercel](https://vercel.com): conecte o repositório, defina `NEXT_PUBLIC_SITE_URL` nas variáveis de ambiente e cada push na branch principal publica automaticamente.
+O caminho mais curto é a [Vercel](https://vercel.com): importe o repositório e cada push na branch `master` publica automaticamente.
+
+Variáveis de ambiente na Vercel:
+
+| Variável | Obrigatória | Para que serve |
+| --- | --- | --- |
+| `WAITLIST_WEBHOOK_URL` | sim | Para onde vão as inscrições. Sem ela o formulário mostra erro. |
+| `NEXT_PUBLIC_SITE_URL` | não | Só com domínio próprio. Sem ela, usa o domínio de produção da Vercel. |
 
 Antes de ir ao ar, passe pelo `docs/checklist-lancamento.md`.
